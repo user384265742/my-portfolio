@@ -3,28 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Басты бет | Қанат Аймен</title>
-<meta name="description" content="Қанат Аймен Айдосқызының жеке сайт-портфолиосы: Басты бет">
+<title>Қанат Аймен | Сайт-портфолио</title>
+<meta name="description" content="Қанат Аймен Айдосқызының жеке сайт-портфолиосы (SPA)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
+<style>
+/* Қанат Аймен — сайт-портфолио */
+:root{--bg:#f5f7fa;--card:#fff;--tx:#17263f;--mu:#5b6a82;--p:#162a4b;--a:#00a99d;--rose:#f0c4b4;--g:linear-gradient(135deg,#162a4b,#008f85);--gt:linear-gradient(90deg,#162a4b,#00a99d);--ln:rgba(22,42,75,.12);--sh:0 12px 32px rgba(22,42,75,.1);--r:22px}
+[data-theme=dark]{--bg:#0c1525;--card:#152239;--tx:#e8eef8;--mu:#9db0cb;--p:#6fe3d6;--a:#19c3b3;--g:linear-gradient(135deg,#1f3f73,#008f85);--gt:linear-gradient(90deg,#9fd8ff,#27e0cd);--ln:rgba(255,255,255,.12);--sh:0 12px 32px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+/* Header */
+.hd{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;gap:10px;height:70px}
+.logo{margin-right:auto;font-weight:800;font-size:1.25rem;color:var(--p)}.logo span{color:var(--a)}
+#menu{display:flex;gap:4px}
+#menu a{padding:8px 15px;border-radius:99px;font-weight:600;color:var(--mu);transition:.25s}
+#menu a:hover,#menu a.on{background:var(--g);color:#fff}
+#theme,#burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:1.1rem;transition:.25s}
+#theme:hover,#burger:hover{transform:rotate(20deg);border-color:var(--a)}
+#burger{display:none}
+/* Layout */
+.sec{padding:46px 0}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.8rem;font-weight:800;margin-bottom:26px;display:inline-block;border-bottom:4px solid var(--a);padding-bottom:4px}
+h3{font-size:1.15rem;margin-bottom:6px}
+.gr{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg{padding:56px 0 6px}.pg p{color:var(--mu);max-width:60ch;margin-top:10px}
+.role{color:var(--a);font-weight:700;margin:14px 0}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:64px 20px}
+.hero p{color:var(--mu);max-width:56ch}
+.ph{width:100%;max-width:400px;margin-left:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:200px 200px 28px 28px;box-shadow:var(--sh),16px 16px 0 var(--rose)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;background:var(--g);color:#fff;font-weight:700;border:2px solid transparent;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.btn.o{background:transparent;color:var(--p);border-color:var(--a)}
+.btn.o:hover{background:var(--a);color:#fff}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--sh);border:1px solid var(--ln);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card p,.card li{color:var(--mu)}
+.card small{display:block;color:var(--a);font-weight:700;margin-bottom:6px}
+.tag{display:inline-block;padding:4px 13px;margin:6px 6px 0 0;border-radius:99px;background:rgba(0,169,157,.15);color:var(--p);font-size:.85rem;font-weight:600}
+ul.chk{list-style:none;padding:0}
+ul.chk li{padding-left:26px;position:relative;margin:6px 0}
+ul.chk li::before{content:"✓";position:absolute;left:0;color:var(--a);font-weight:800}
+.big{font-size:2.2rem;font-weight:800;color:var(--p);line-height:1.2}
+.lv{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:99px;background:var(--g);color:#fff;font-weight:700;font-size:.9rem}
+.tl{border-left:3px solid var(--a);padding-left:26px;display:grid;gap:18px}
+.tl .card{position:relative}
+.tl .card::before{content:"";position:absolute;left:-37px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--a);border:3px solid var(--bg)}
+/* Video */
+.vid{max-width:780px;margin:auto;background:var(--card);padding:16px;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--ln)}
+.vid video{width:100%;border-radius:14px;background:#000}
+.note{margin-top:14px;padding:10px 16px;border-radius:12px;background:rgba(240,196,180,.3);font-size:.92rem;text-align:center}
+/* Form */
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:26px;align-items:start}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-weight:600;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;transition:.25s}
+.fld input:focus,.fld textarea:focus{border-color:var(--a);outline:none}
+.fld .bad{border-color:#e5484d}
+.err{color:#e5484d;font-size:.88rem;min-height:1.2em;margin-top:4px}
+.ok{margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(0,169,157,.16);color:var(--p);font-weight:700;animation:pop .4s}
+.ok[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+/* Footer */
+.ft{margin-top:60px;padding:30px 0;background:var(--g);color:#fff}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.ft a{text-decoration:underline}
+/* Scroll animation */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.js .rv.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+/* Responsive */
+@media(max-width:820px){
+#burger{display:block}
+#menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;padding:14px 20px;background:var(--card);box-shadow:var(--sh)}
+#menu.open{display:flex}
+.hero{grid-template-columns:1fr;text-align:center;padding-top:36px}
+.hero p{margin:auto}.btns{justify-content:center}
+.ph{margin:0 auto;max-width:320px;order:-1}
+.two{grid-template-columns:1fr}
+.ft .wrap{justify-content:center;text-align:center}
+}
+@media(max-width:480px){h2{font-size:1.45rem}.card{padding:20px}}
+
+/* SPA */
+[hidden]{display:none!important}
+.page:focus{outline:none}
+</style>
 </head>
 <body>
 <header class="hd"><div class="wrap nav">
-<a class="logo" href="index.html">Қ.<span>Аймен</span></a>
+<a class="logo" href="#home">Қ.<span>Аймен</span></a>
 <nav id="menu" aria-label="Негізгі мәзір">
-<a href="index.html" class="on" aria-current="page">Басты бет</a>
-<a href="about.html">Мен туралы</a>
-<a href="skills.html">Дағдылар</a>
-<a href="portfolio.html">Портфолио</a>
-<a href="contact.html">Байланыс</a>
+<a href="#home">Басты бет</a>
+<a href="#about">Мен туралы</a>
+<a href="#skills">Дағдылар</a>
+<a href="#portfolio">Портфолио</a>
+<a href="#contact">Байланыс</a>
 </nav>
 <button id="theme" aria-label="Ашық/қараңғы режимді ауыстыру">◐</button>
 <button id="burger" aria-label="Мәзірді ашу" aria-expanded="false">☰</button>
 </div></header>
 <main>
+<div class="page" id="p-home" tabindex="-1" hidden>
 <section class="wrap hero">
 <div class="rv">
 <h1>Сәлем! Мен — <span class="gr">Қанат Аймен Айдосқызы</span></h1>
@@ -32,7 +124,7 @@
 <p>Нархоз университетінің студентімін. Көшбасшылық пен командалық жұмысты ұнатамын, іс-шаралар ұйымдастыру тәжірибем бар. Қонақжайлылық индустриясында цифрлық технологиялар мен жасанды интеллект құралдарын қолдануды мақсат етемін.</p>
 <div class="btns">
 <a class="btn" href="documents/resume.pdf" download>Түйіндемені жүктеу</a>
-<a class="btn o" href="portfolio.html">Портфолионы көру</a>
+<a class="btn o" href="#portfolio">Портфолионы көру</a>
 </div>
 </div>
 <img class="ph rv" src="images/profile.jpg" alt="Қанат Аймен Айдосқызының фотосуреті">
@@ -47,11 +139,151 @@
 <p class="note">🤖 Назар аударыңыз: бұл бейне жасанды интеллект (HeyGen) көмегімен жасалған цифрлық аватар.</p>
 </div>
 </section>
+</div>
+<div class="page" id="p-about" tabindex="-1" hidden>
+<section class="wrap pg rv"><h1>Мен <span class="gr">туралы</span></h1>
+<p>Нархоз университетінің «Мейрамхана ісі және мейманхана бизнесі» білім беру бағдарламасының 1-курс студентімін. Ұйымдастырушылық тәжірибем бар, көшбасшылық пен командалық жұмысқа қызығамын.</p></section>
+<section class="wrap sec"><h2 class="rv">Білімім</h2>
+<div class="tl rv"><div class="card"><small>2026 – қазіргі уақытқа дейін</small><h3>Нархоз университеті</h3><p>Мейрамхана ісі және мейманхана бизнесі. Қазақ бөлімі, 1-курс.</p></div></div></section>
+<section class="wrap sec"><h2 class="rv">Көшбасшылық тәжірибем</h2>
+<div class="tl rv"><div class="card"><small>2 жыл</small><h3>Мектептің өзін-өзі басқару ұйымының президенті</h3><p>Оқушылар кеңесінің жұмысын үйлестіру, мәдени және қоғамдық іс-шараларды ұйымдастыру, командамен жұмыс істеу және бастамаларға жетекшілік ету.</p></div></div></section>
+<section class="wrap sec"><h2 class="rv">Қызығушылықтарым</h2>
+<div class="card rv"><span class="tag">Көшбасшылық және менеджмент</span><span class="tag">Цифрлық дизайн</span><span class="tag">Жасанды интеллект саласындағы жаңа үрдістер</span><span class="tag">Академиялық дебат</span><span class="tag">Фитнес және пилатес</span>
+<p style="margin-top:14px">Жаңа құралдар мен технологияларды үйренуге, идеяларды нақты жобаға айналдыруға және командамен бірлесіп жұмыс істеуге қызығамын.</p></div></section>
+<section class="wrap sec"><h2 class="rv">Кәсіби мақсатым</h2>
+<div class="card rv"><p>Қонақжайлылық және туризм саласында басқарушылық дағдыларымды цифрлық технологиялармен ұштастырып, халықаралық деңгейде жұмыс істей алатын маман ретінде қалыптасу.</p></div></section>
+<section class="wrap sec"><h2 class="rv">Түйіндеме</h2>
+<div class="card rv"><h3>Толық түйіндемемді ашыңыз</h3><p>PDF файлын браузерде қарауға немесе құрылғыға жүктеуге болады.</p>
+<div class="btns"><a class="btn" href="documents/resume.pdf" target="_blank" rel="noopener">Түйіндемені қарау</a><a class="btn o" href="documents/resume.pdf" download>Түйіндемені жүктеу</a></div></div></section>
+</div>
+<div class="page" id="p-skills" tabindex="-1" hidden>
+<section class="wrap pg rv"><h1>Менің <span class="gr">дағдыларым</span></h1>
+<p>Басқарушылық қабілеттерім мен цифрлық құралдарды меңгеруім.</p></section>
+<section class="wrap sec"><h2 class="rv">Кәсіби дағдылар</h2>
+<div class="grid rv">
+<div class="card"><h3>Көшбасшылық</h3><p>Команданы үйлестіру және бастамаларға жетекшілік ету.</p></div>
+<div class="card"><h3>Іс-шараларды ұйымдастыру</h3><p>Мәдени және қоғамдық іс-шараларды жоспарлау мен өткізу.</p></div>
+<div class="card"><h3>Шешендік өнер және дебат</h3><p>Академиялық пікірсайыс турнирлеріне қатысу тәжірибесі.</p></div>
+<div class="card"><h3>Топтық жұмыс</h3><p>Ортақ нәтиже үшін командада жұмыс істеу.</p></div>
+<div class="card"><h3>Жобаларды жоспарлау</h3><p>Идеяны нақты жоспар мен жобаға айналдыру.</p></div>
+</div></section>
+<section class="wrap sec"><h2 class="rv">Бағдарламалар мен құралдар</h2>
+<div class="grid rv">
+<div class="card"><h3>Кеңселік бағдарламалар</h3><span class="tag">Microsoft Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Google Docs</span><span class="tag">Google Sheets</span></div>
+<div class="card"><h3>Дизайн және мультимедиа</h3><span class="tag">Canva</span><span class="tag">CapCut</span></div>
+<div class="card"><h3>Жасанды интеллект құралдары</h3><span class="tag">ChatGPT</span><span class="tag">Gemini</span><span class="tag">Suno</span><span class="tag">RunwayML</span><span class="tag">Kaiber</span><span class="tag">HeyGen</span></div>
+<div class="card"><h3>Веб-технологиялар және бағдарламалау</h3><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Google Sites</span><span class="tag">VS Code</span><span class="tag">GitHub</span><span class="tag">Vercel</span></div>
+</div></section>
+<section class="wrap sec"><h2 class="rv">Тілдер</h2>
+<div class="grid rv">
+<div class="card"><h3>Қазақ тілі</h3><span class="lv">Ана тілі</span></div>
+<div class="card"><h3>Орыс тілі</h3><span class="lv">C1</span></div>
+<div class="card"><h3>Ағылшын тілі</h3><span class="lv">IELTS Academic 6.0</span></div>
+</div></section>
+</div>
+<div class="page" id="p-portfolio" tabindex="-1" hidden>
+<section class="wrap pg rv"><h1>Менің <span class="gr">портфолиом</span></h1>
+<p>Қонақүй концепциясынан бастап веб-сайт пен мультимедиалық жобаларға дейін.</p></section>
+<section class="wrap sec"><h2 class="rv">Жобаларым</h2>
+<div class="grid rv">
+<div class="card"><h3>«Эко отель Green Hills» қонақүй концепциясы</h3><p>Эко-қонақүй тұжырымдамасы мен визуалды таныстырылымын әзірлеу.</p><small style="margin-top:12px">Санаттар</small><span class="tag">Standard</span><span class="tag">Deluxe</span><span class="tag">Family</span><span class="tag">Eco Villa</span></div>
+<div class="card"><h3>Нархоз университетіне арналған веб-сайт</h3><p>Университет мектептері, академиялық ұтқырлық бағдарламалары және авторлық бөлімдері бар ақпараттық веб-парақша.</p><small style="margin-top:12px">Технологиялар</small><span class="tag">Google Sites</span></div>
+<div class="card"><h3>Мультимедиалық және ЖИ жобалары</h3><p>«Суды және электр қуатын үнемде» әлеуметтік бейнеролигі мен «Табиғатты қорға» музыкалық анимациясы.</p><small style="margin-top:12px">Технологиялар</small><span class="tag">Suno</span><span class="tag">RunwayML</span><span class="tag">CapCut</span></div>
+</div></section>
+<section class="wrap sec"><h2 class="rv">Жетістіктерім</h2>
+<div class="grid rv">
+<div class="card"><div class="big">110 балл</div><p>ҰБТ нәтижесі</p></div>
+<div class="card"><div class="big">2 жыл</div><p>Мектептің өзін-өзі басқару ұйымының президенті</p></div>
+<div class="card"><h3>Тілдік олимпиадалар</h3><p>Тіл пәндері бойынша олимпиадаларға, соның ішінде облыстық кезеңдерге қатысу.</p></div>
+<div class="card"><h3>Академиялық дебат</h3><p>Азаматтық және халықаралық тақырыптардағы пікірсайыс турнирлеріне қатысу.</p></div>
+</div></section>
+<section class="wrap sec"><h2 class="rv">Сертификаттарым</h2>
+<div class="card rv"><ul class="chk"><li>IELTS Academic Certificate — Overall Band Score: 6.0</li><li>Тілдер бойынша облыстық олимпиадалардың сертификаттары мен мадақтамалары</li></ul></div></section>
+</div>
+<div class="page" id="p-contact" tabindex="-1" hidden>
+<section class="wrap pg rv"><h1><span class="gr">Байланыс</span></h1>
+<p>Ынтымақтастық немесе сұрақтар болса, маған хабарласыңыз.</p></section>
+<section class="wrap sec two">
+<div class="rv"><h2>Байланыс деректері</h2>
+<div class="card"><small>E-mail</small><a href="mailto:aimen.kanat@narxoz.kz"><strong>aimen.kanat@narxoz.kz</strong></a></div>
+<div class="card" style="margin-top:18px"><small>Instagram</small><a href="https://instagram.com/a1doskyzzzy" target="_blank" rel="noopener"><strong>@a1doskyzzzy</strong></a></div></div>
+<div class="rv"><h2>Хабарлама жазу</h2>
+<form id="form" class="card" novalidate>
+<div class="fld"><label for="n">Аты-жөні</label><input id="n" name="n" type="text" autocomplete="name" placeholder="Аты-жөніңіз"><div class="err" role="alert"></div></div>
+<div class="fld"><label for="e">Email</label><input id="e" name="e" type="email" autocomplete="email" placeholder="name@mail.kz"><div class="err" role="alert"></div></div>
+<div class="fld"><label for="m">Хабарлама</label><textarea id="m" name="m" rows="5" placeholder="Хабарламаңызды жазыңыз"></textarea><div class="err" role="alert"></div></div>
+<button class="btn" type="submit">Жіберу</button>
+<div id="ok" class="ok" role="status" hidden>✅ Хабарламаңыз сәтті жіберілді! Рақмет.</div>
+</form>
+<p class="note">Бұл — демонстрациялық форма: деректер серверге жіберілмейді.</p></div>
+</section>
+</div>
 </main>
 <footer class="ft"><div class="wrap">
 <strong>Қанат Аймен Айдосқызы</strong>
 <span>© 2026 Барлық құқықтар қорғалған</span>
 <span><a href="https://instagram.com/a1doskyzzzy" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:aimen.kanat@narxoz.kz">E-mail</a></span>
 </div></footer>
+<script>
+const d=document,r=d.documentElement;
+r.classList.add('js');
+try{r.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+
+d.addEventListener('DOMContentLoaded',()=>{
+  // Мобильді мәзір
+  const m=d.getElementById('menu'),b=d.getElementById('burger');
+  const close=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰'};
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+
+  // SPA маршрутизаторы (hash арқылы лезде ауысу)
+  const pages=[...d.querySelectorAll('.page')],links=[...m.querySelectorAll('a')];
+  const titles={home:'Басты бет',about:'Мен туралы',skills:'Дағдылар',portfolio:'Портфолио',contact:'Байланыс'};
+  const route=()=>{
+    let k=location.hash.slice(1);if(!titles[k])k='home';
+    pages.forEach(p=>{p.hidden=p.id!=='p-'+k});
+    links.forEach(a=>{const on=a.getAttribute('href')==='#'+k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    d.title=titles[k]+' | Қанат Аймен';
+    scrollTo({top:0,behavior:'instant'});
+    d.getElementById('p-'+k).focus({preventScroll:true});
+    close();
+  };
+  addEventListener('hashchange',route);route();
+
+  // Ашық / қараңғы режим
+  d.getElementById('theme').addEventListener('click',()=>{
+    const t=r.dataset.theme==='dark'?'light':'dark';
+    r.dataset.theme=t;
+    try{localStorage.setItem('theme',t)}catch(e){}
+  });
+
+  // Scroll анимациясы
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+  }),{threshold:.12});
+  d.querySelectorAll('.rv').forEach(x=>io.observe(x));
+
+  // Байланыс формасын тексеру
+  const f=d.getElementById('form');
+  if(!f)return;
+  const rules={
+    n:v=>!v.trim()?'Аты-жөні өрісі бос болмауы керек.':v.trim().length<2?'Аты-жөніңіз кемінде 2 әріптен тұруы керек.':'',
+    e:v=>!v.trim()?'Email өрісі бос болмауы керек.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'Email форматы дұрыс емес. Мысалы: name@mail.kz':'',
+    m:v=>!v.trim()?'Хабарлама өрісі бос болмауы керек.':v.trim().length<10?'Хабарлама кемінде 10 таңбадан тұруы керек.':''
+  };
+  const show=(el,msg)=>{el.parentNode.querySelector('.err').textContent=msg;el.classList.toggle('bad',!!msg);return !msg};
+  const ok=d.getElementById('ok');
+  Object.keys(rules).forEach(k=>f.elements[k].addEventListener('input',e=>show(e.target,rules[k](e.target.value))));
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();
+    let valid=true;
+    Object.keys(rules).forEach(k=>{if(!show(f.elements[k],rules[k](f.elements[k].value)))valid=false});
+    if(valid){
+      ok.hidden=false;f.reset();
+      setTimeout(()=>{ok.hidden=true},7000);
+    }else ok.hidden=true;
+  });
+});
+</script>
 </body>
 </html>
